@@ -1,0 +1,86 @@
+# Free, local run with Ollama: no API keys, no rate limits, transcripts never leave your Mac.
+#
+#   1. Install Ollama (ollama.com) and open the app.
+#   2. Download the four models (one time, ~20 GB in total):
+#        ollama pull qwen2.5:7b
+#        ollama pull llama3.1:8b
+#        ollama pull mistral:7b
+#        ollama pull gemma3:12b
+#   3. python scripts/check_ollama.py       # checks models, context window and speed
+#   4. python -m wtsl.cli --config configs/ollama.yaml ...   (see README, "Local run with Ollama")
+#
+# Four different model families, so no model judges or labels its own family's work:
+#   drafter = Qwen (Alibaba) · summarizers = Llama (Meta) and Mistral · judge = Gemma (Google)
+#
+# Mac with only 8 GB of memory? Use smaller models: qwen2.5:3b, llama3.2:3b, gemma3:4b,
+# and drop mistral. 16 GB or more: the defaults below are fine.
+# Any model from Hugging Face in GGUF format also works: ollama pull hf.co/<user>/<repo>
+# and put that same name in "model:" below.
+
+paths:
+  data_dir: data_ollama           # separate folders, so nothing mixes with the earlier Gemini run
+  out_dir: outputs_ollama
+  cache_dir: outputs_ollama/cache
+
+data:
+  source: hf
+  hf_dataset: kurry/sp500_earnings_transcripts
+  hf_split: train
+  hf_text_field: auto
+  hf_scan_limit: 1000
+  years: [2022, 2024]
+  ectsum_dir: data/ECTSum/data/final/test/ects
+  n_docs: 20
+  seed: 13
+  min_words: 2000
+  require_qa: true
+  min_qa_words: 500
+  max_input_words: 6000           # about 8,000 tokens; fits the 16,384-token window below
+
+facts:
+  min_facts: 12
+  max_facts: 25
+  gold_csv: data_ollama/facts_gold.csv
+
+summaries:
+  length_words: 150
+  m3_qa_share: 0.5
+  conditions: [baseline, m1_require_risks, m2_two_pass, m3_split_sections]
+
+# num_ctx is the context window in tokens. Ollama's default (4,096) would silently cut the
+# transcripts; these values fit a 6,000-word transcript plus the answer. A bigger window
+# needs more memory.
+models:
+  drafter:
+    name: drafter-qwen2.5-7b
+    backend: ollama
+    model: qwen2.5:7b
+    num_ctx: 16384
+    max_tokens: 4000
+    timeout_s: 900
+
+  summarizers:
+    - name: llama3.1-8b
+      backend: ollama
+      model: llama3.1:8b
+      num_ctx: 16384
+      max_tokens: 700
+      timeout_s: 600
+    - name: mistral-7b
+      backend: ollama
+      model: mistral:7b
+      num_ctx: 16384
+      max_tokens: 700
+      timeout_s: 600
+
+  judge:
+    name: judge-gemma3-12b
+    backend: ollama
+    model: gemma3:12b
+    num_ctx: 8192                 # the judge reads a summary and a fact list, not the transcript
+    max_tokens: 2500
+    timeout_s: 600
+
+analysis:
+  partial_credit: 0.5
+  seed: 0

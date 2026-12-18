@@ -1,0 +1,81 @@
+# What the Summary Leaves Out: experiment configuration.
+# Replace the model ids below with ones your accounts can use.
+
+paths:
+  data_dir: data
+  out_dir: outputs
+  cache_dir: outputs/cache        # every LLM call is cached here; re-runs are free
+
+data:
+  # hf      : full transcripts incl. analyst Q&A (needed for H2 and fix M3)
+  # ectsum  : ECTSum test set (prepared remarks only -> H1, M1, M2)
+  # textdir : your own folder of .txt transcripts
+  # jsonl   : a local JSONL file with {"doc_id", "text"} per line
+  source: hf
+  hf_dataset: kurry/sp500_earnings_transcripts
+  hf_split: train
+  hf_text_field: auto             # or the exact column name holding the transcript
+  hf_scan_limit: 4000             # records streamed before sampling
+  years: [2022, 2024]             # keep calls from these fiscal years (inclusive)
+  ectsum_dir: data/ECTSum/data/final/test/ects
+  textdir: data/raw
+  jsonl_path: data/transcripts_raw.jsonl
+  n_docs: 60                      # proposal said ~100; 50-60 is realistic for hand review
+  seed: 13
+  min_words: 2000
+  require_qa: true                # only calls with a detectable Q&A section
+  min_qa_words: 500
+  max_input_words: 12000          # longer transcripts are trimmed proportionally per section
+
+facts:
+  min_facts: 12
+  max_facts: 25
+  gold_csv: data/facts_gold.csv   # your reviewed copy of data/facts_review.csv
+
+summaries:
+  length_words: 150               # the fixed length budget for EVERY condition
+  m3_qa_share: 0.5                # M3: share of the budget given to the Q&A summary
+  conditions: [baseline, m1_require_risks, m2_two_pass, m3_split_sections]
+
+models:
+  # Drafts the fact lists you will review. Use a strong model.
+  drafter:
+    name: drafter-gpt
+    backend: openai
+    model: gpt-4o                 # <- replace with a model you have
+    max_tokens: 4000
+
+  # The models whose summaries we study (3-4, closed + open-weight).
+  summarizers:
+    - name: gpt-4o-mini
+      backend: openai
+      model: gpt-4o-mini          # <- replace
+      max_tokens: 600
+    - name: claude-haiku
+      backend: anthropic
+      model: claude-haiku-5-5     # <- replace with the Anthropic model id you use
+      max_tokens: 600
+    - name: llama3.1-8b
+      backend: openai             # any OpenAI-compatible server, here a local Ollama
+      model: llama3.1:8b
+      base_url: http://localhost:11434/v1
+      api_key_env: NONE
+      max_tokens: 600
+    # - name: qwen2.5-7b          # e.g. via Together / OpenRouter / Groq
+    #   backend: openai
+    #   model: Qwen/Qwen2.5-7B-Instruct-Turbo
+    #   base_url: https://api.together.xyz/v1
+    #   api_key_env: TOGETHER_API_KEY
+    #   max_tokens: 600
+
+  # Judges whether each fact is in each summary. Use a DIFFERENT model family from the
+  # drafter, so the same model is not checking its own labels.
+  judge:
+    name: judge-claude
+    backend: anthropic
+    model: claude-sonnet-5-5      # <- replace
+    max_tokens: 3000
+
+analysis:
+  partial_credit: 0.5             # score of a "partial" verdict
+  seed: 0

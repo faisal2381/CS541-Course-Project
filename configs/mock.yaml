@@ -1,0 +1,33 @@
+# Offline smoke test: runs the whole pipeline with the keyword-based mock backend.
+# No API keys, no downloads beyond the sample data in tests/data/. Outputs are NOT results.
+paths:
+  data_dir: outputs_mock/data
+  out_dir: outputs_mock
+  cache_dir: outputs_mock/cache
+
+data:
+  source: textdir
+  textdir: tests/data
+  n_docs: 10
+  seed: 13
+  min_words: 0
+  require_qa: false
+  max_input_words: 12000
+
+facts:
+  gold_csv: outputs_mock/data/facts_gold.csv
+
+summaries:
+  length_words: 150
+  conditions: [baseline, m1_require_risks, m2_two_pass, m3_split_sections]
+
+models:
+  drafter: {name: mock-drafter, backend: mock, model: mock}
+  summarizers:
+    - {name: mock-a, backend: mock, model: mock-a}
+    - {name: mock-b, backend: mock, model: mock-b}
+  judge: {name: mock-judge, backend: mock, model: mock-judge}
+
+analysis:
+  partial_credit: 0.5
+  seed: 0

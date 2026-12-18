@@ -1,0 +1,17 @@
+Operator: Welcome to the Blue Heron Software second quarter 2024 results call. Please note this call is being recorded.
+Alicia Grant, CEO: Thank you all for joining. Blue Heron had a strong quarter. Total revenue increased 18% to $612 million, and subscription revenue grew 24%, ahead of our expectations.
+Net revenue retention improved to 118%, and we added 410 new enterprise customers, a record for a second quarter.
+Our new analytics product exceeded our targets, with more than 900 customers now using it.
+In Europe, however, sales cycles lengthened noticeably, and new bookings in the region declined 6% compared with last year.
+Raj Patel, CFO: Operating margin improved to 21%, up 300 basis points, as we continued to scale. Free cash flow was $140 million.
+We are raising our full-year revenue guidance to $2.48 billion to $2.50 billion, up from $2.42 billion to $2.45 billion.
+We do want to flag a risk: a proposed data residency regulation in the EU could require additional infrastructure spending of up to $30 million next year if adopted.
+Operator: We will now begin the question-and-answer session. Our first question comes from Lena Ortiz with Crestline Research.
+Lena Ortiz: Congratulations on the quarter. Can you quantify the European slowdown?
+Alicia Grant: Deals above $1 million in Europe are taking roughly 25% longer to close, and we pushed three large renewals into the third quarter.
+Lena Ortiz: Does your guidance assume that improves?
+Raj Patel: It assumes no improvement. If conditions worsen, we could land at the low end of the range.
+Operator: Our next question comes from Sam Okafor with Delta Partners.
+Sam Okafor: How is churn in the small business segment?
+Raj Patel: Small business churn ticked up to 3.1% monthly from 2.6% last quarter, mostly among customers on our entry-level plan.
+Operator: This concludes today's call.
