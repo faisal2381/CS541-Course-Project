@@ -1,0 +1,15 @@
+polarity,category,section,n
+negative,guidance_cut,prepared,1
+negative,new_risk_headwind,prepared,9
+negative,new_risk_headwind,qa,12
+negative,other_negative,prepared,6
+negative,other_negative,qa,11
+negative,revenue_margin_miss,prepared,6
+negative,revenue_margin_miss,qa,5
+negative,segment_weakness,prepared,17
+negative,segment_weakness,qa,6
+positive,guidance_raise,prepared,2
+positive,other_positive,prepared,25
+positive,other_positive,qa,6
+positive,revenue_margin_beat,prepared,21
+positive,segment_strength,prepared,47

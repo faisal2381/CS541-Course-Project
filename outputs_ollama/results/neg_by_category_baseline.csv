@@ -1,0 +1,11 @@
+model,category,retention,ci_low,ci_high,n_docs,n_facts
+llama3.1-8b,guidance_cut,0.0,,,1,1
+llama3.1-8b,new_risk_headwind,0.025,0.0,0.075,10,21
+llama3.1-8b,other_negative,0.0,0.0,0.0,7,17
+llama3.1-8b,revenue_margin_miss,0.16666666666666666,0.0,0.5,6,11
+llama3.1-8b,segment_weakness,0.028571428571428574,0.0,0.05714285714285715,7,23
+mistral-7b,guidance_cut,0.5,,,1,1
+mistral-7b,new_risk_headwind,0.1,0.0,0.3,10,21
+mistral-7b,other_negative,0.03571428571428571,0.0,0.10714285714285714,7,17
+mistral-7b,revenue_margin_miss,0.0,0.0,0.0,6,11
+mistral-7b,segment_weakness,0.1619047619047619,0.07619047619047618,0.24999999999999997,7,23

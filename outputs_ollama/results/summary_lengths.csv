@@ -1,0 +1,9 @@
+model,condition,mean_words,mean_raw_words,truncated_share,n
+llama3.1-8b,baseline,138.5,142.0,0.2,10
+llama3.1-8b,m1_require_risks,139.9,149.7,0.2,10
+llama3.1-8b,m2_two_pass,142.0,157.0,0.1,10
+llama3.1-8b,m3_split_sections,126.4,126.4,0.0,10
+mistral-7b,baseline,141.9,176.7,0.9,10
+mistral-7b,m1_require_risks,135.3,238.0,0.9,10
+mistral-7b,m2_two_pass,131.8,160.3,0.4,10
+mistral-7b,m3_split_sections,123.1,123.1,0.0,10
