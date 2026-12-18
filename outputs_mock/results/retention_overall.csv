@@ -1,0 +1,17 @@
+model,condition,polarity,retention,ci_low,ci_high,n_docs,n_facts
+mock-a,baseline,negative,0.3958333333333333,0.0,1.0,3,12
+mock-a,baseline,positive,1.0,1.0,1.0,3,14
+mock-a,m1_require_risks,negative,0.9583333333333334,0.875,1.0,3,12
+mock-a,m1_require_risks,positive,0.5238095238095238,0.0,1.0,3,14
+mock-a,m2_two_pass,negative,0.9583333333333334,0.875,1.0,3,12
+mock-a,m2_two_pass,positive,0.5238095238095238,0.0,1.0,3,14
+mock-a,m3_split_sections,negative,0.0625,0.0,0.125,2,9
+mock-a,m3_split_sections,positive,0.7321428571428572,0.7142857142857143,0.75,2,11
+mock-b,baseline,negative,0.3958333333333333,0.0,1.0,3,12
+mock-b,baseline,positive,1.0,1.0,1.0,3,14
+mock-b,m1_require_risks,negative,0.9583333333333334,0.875,1.0,3,12
+mock-b,m1_require_risks,positive,0.5238095238095238,0.0,1.0,3,14
+mock-b,m2_two_pass,negative,0.9583333333333334,0.875,1.0,3,12
+mock-b,m2_two_pass,positive,0.5238095238095238,0.0,1.0,3,14
+mock-b,m3_split_sections,negative,0.0625,0.0,0.125,2,9
+mock-b,m3_split_sections,positive,0.7321428571428572,0.7142857142857143,0.75,2,11

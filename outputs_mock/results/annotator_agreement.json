@@ -1,0 +1,15 @@
+{
+  "shared_drafted_facts": 26,
+  "transcripts": 3,
+  "added_by_a": 0,
+  "added_by_b": 0,
+  "keep_agreement": 0.9615384615384616,
+  "keep_kappa": 0.0,
+  "both_kept": 25,
+  "polarity_agreement": 1.0,
+  "polarity_kappa": 1.0,
+  "category_agreement": 1.0,
+  "category_kappa": 1.0,
+  "section_agreement": 0.96,
+  "section_kappa": 0.896265560165975
+}

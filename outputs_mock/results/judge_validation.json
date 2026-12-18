@@ -1,0 +1,45 @@
+{
+  "n_pairs": 26,
+  "n_transcripts": 3,
+  "accuracy_3way": 0.3076923076923077,
+  "kappa_3way": 0.0,
+  "accuracy_binary": 0.3076923076923077,
+  "accuracy_binary_ci": [
+    0.0,
+    0.4166666666666667
+  ],
+  "kappa_binary": 0.0,
+  "lost_detection": {
+    "precision": 1.0,
+    "recall": 0.3076923076923077,
+    "f1": 0.47058823529411764,
+    "tp": 8,
+    "fp": 0,
+    "fn": 18
+  },
+  "kept_detection": {
+    "precision": 0.0,
+    "recall": NaN,
+    "f1": NaN,
+    "tp": 0,
+    "fp": 18,
+    "fn": 0
+  },
+  "confusion_rows_human_cols_judge": {
+    "present": {
+      "present": 0,
+      "partial": 0,
+      "absent": 0
+    },
+    "partial": {
+      "present": 0,
+      "partial": 0,
+      "absent": 0
+    },
+    "absent": {
+      "present": 18,
+      "partial": 0,
+      "absent": 8
+    }
+  }
+}

@@ -1,0 +1,5 @@
+model,section,retention,ci_low,ci_high,n_docs,n_facts
+mock-a,prepared,0.4583333333333333,0.0,1.0,3,8
+mock-a,qa,0.0,,,1,4
+mock-b,prepared,0.4583333333333333,0.0,1.0,3,8
+mock-b,qa,0.0,,,1,4

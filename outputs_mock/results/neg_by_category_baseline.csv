@@ -1,0 +1,9 @@
+model,category,retention,ci_low,ci_high,n_docs,n_facts
+mock-a,guidance_cut,0.6875,0.375,1.0,2,5
+mock-a,new_risk_headwind,0.0,,,1,1
+mock-a,other_negative,0.0,,,1,2
+mock-a,revenue_margin_miss,0.3333333333333333,0.0,1.0,3,4
+mock-b,guidance_cut,0.6875,0.375,1.0,2,5
+mock-b,new_risk_headwind,0.0,,,1,1
+mock-b,other_negative,0.0,,,1,2
+mock-b,revenue_margin_miss,0.3333333333333333,0.0,1.0,3,4

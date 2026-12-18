@@ -1,0 +1,9 @@
+model,condition,mean_words,mean_raw_words,truncated_share,n
+mock-a,baseline,143.0,182.0,0.6666666666666666,3
+mock-a,m1_require_risks,141.66666666666666,178.0,0.6666666666666666,3
+mock-a,m2_two_pass,141.66666666666666,178.0,0.6666666666666666,3
+mock-a,m3_split_sections,124.5,124.5,0.0,2
+mock-b,baseline,143.0,182.0,0.6666666666666666,3
+mock-b,m1_require_risks,141.66666666666666,178.0,0.6666666666666666,3
+mock-b,m2_two_pass,141.66666666666666,178.0,0.6666666666666666,3
+mock-b,m3_split_sections,124.5,124.5,0.0,2
